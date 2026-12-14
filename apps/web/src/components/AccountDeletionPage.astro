@@ -1,0 +1,31 @@
+---
+import type { SupportedLocale } from '@template/shared';
+import { getDictionary } from '../i18n/utils';
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+interface Props {
+  locale: SupportedLocale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<LegalLayout
+  locale={locale}
+  pagePath="/account-deletion"
+  title={dict.accountDeletion.title}
+  description={dict.accountDeletion.description}
+>
+  <p>{dict.accountDeletion.intro}</p>
+
+  <section class="space-y-2 rounded-2xl border border-line bg-background p-6">
+    <h2 class="text-lg font-bold text-ink">{dict.accountDeletion.inAppTitle}</h2>
+    <p class="text-sm leading-relaxed">{dict.accountDeletion.inAppBody}</p>
+  </section>
+
+  <section class="space-y-2 rounded-2xl border border-line bg-background p-6">
+    <h2 class="text-lg font-bold text-ink">{dict.accountDeletion.emailTitle}</h2>
+    <p class="text-sm leading-relaxed">{dict.accountDeletion.emailBody}</p>
+  </section>
+</LegalLayout>

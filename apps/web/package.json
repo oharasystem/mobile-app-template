@@ -1,0 +1,28 @@
+{
+  "name": "@template/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --port 4321 --host 127.0.0.1",
+    "deploy": "astro build && wrangler deploy",
+    "typecheck": "astro check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "@template/shared": "workspace:*",
+    "astro": "^6.4.8",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}

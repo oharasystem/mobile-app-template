@@ -1,0 +1,40 @@
+---
+import { APP_CONFIG, type SupportedLocale, type WebPagePath } from '@template/shared';
+import { getDictionary, getLocalizedPath } from '../i18n/utils';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  locale: SupportedLocale;
+  pagePath: WebPagePath;
+  title: string;
+  description: string;
+}
+
+const { locale, pagePath, title, description } = Astro.props;
+const dict = getDictionary(locale);
+const homeHref = getLocalizedPath('/', locale);
+---
+
+<BaseLayout locale={locale} pagePath={pagePath} title={title} description={description}>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-10">
+      <div class="mb-8 border-b border-line pb-6">
+        <a
+          href={homeHref}
+          class="inline-flex items-center text-sm font-semibold text-primary hover:text-primary-deep"
+        >
+          ← {dict.legal.backToHome}
+        </a>
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          {title}
+        </h1>
+        <p class="mt-2 text-sm text-ink-soft">
+          {dict.legal.lastUpdatedLabel}: {APP_CONFIG.legalUpdatedAt}
+        </p>
+      </div>
+      <div class="space-y-8 text-base leading-relaxed text-ink-soft">
+        <slot />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+import { APP_CONFIG, type SupportedLocale } from '@template/shared';
+import { getDictionary, getLocalizedPath } from '../i18n/utils';
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+interface Props {
+  locale: SupportedLocale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<LegalLayout
+  locale={locale}
+  pagePath="/support"
+  title={dict.support.title}
+  description={dict.support.description}
+>
+  <p>{dict.support.lead}</p>
+
+  <div class="rounded-2xl border border-line bg-primary-soft p-6">
+    <p class="text-xs font-bold uppercase tracking-wider text-primary">{dict.support.emailLabel}</p>
+    <a
+      href={`mailto:${APP_CONFIG.supportEmail}`}
+      class="mt-1 inline-block text-lg font-extrabold text-ink underline decoration-primary"
+    >
+      {APP_CONFIG.supportEmail}
+    </a>
+  </div>
+
+  <section class="space-y-3">
+    <h2 class="text-xl font-bold text-ink">{dict.support.checklistTitle}</h2>
+    <ul class="list-disc space-y-2 pl-5">
+      {dict.support.checklist.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </section>
+
+  <div>
+    <a
+      href={getLocalizedPath('/guide', locale)}
+      class="font-semibold text-primary hover:underline"
+    >
+      {dict.support.faqLinkLabel} →
+    </a>
+  </div>
+</LegalLayout>

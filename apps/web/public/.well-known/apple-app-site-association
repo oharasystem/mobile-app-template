@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAM_ID.dev.solooo.example.templateapp"],
+        "components": [
+          {
+            "/": "/*",
+            "comment": "Matches all URLs for Universal Links"
+          }
+        ]
+      }
+    ]
+  }
+}

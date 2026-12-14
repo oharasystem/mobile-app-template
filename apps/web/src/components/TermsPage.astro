@@ -1,0 +1,28 @@
+---
+import type { SupportedLocale } from '@template/shared';
+import { getDictionary } from '../i18n/utils';
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+interface Props {
+  locale: SupportedLocale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<LegalLayout
+  locale={locale}
+  pagePath="/terms"
+  title={dict.terms.title}
+  description={dict.terms.description}
+>
+  {dict.terms.sections.map((section) => (
+    <section class="space-y-3">
+      <h2 class="border-l-4 border-primary pl-3 text-xl font-bold text-ink">{section.heading}</h2>
+      {section.body.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </section>
+  ))}
+</LegalLayout>

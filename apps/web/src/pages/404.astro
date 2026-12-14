@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDictionary, getLocalizedPath } from '../i18n/utils';
+
+const dict = getDictionary('ja');
+---
+
+<BaseLayout locale="ja" pagePath="/" title={dict.notFound.title}>
+  <div class="mx-auto max-w-xl px-4 py-24 text-center">
+    <p class="text-5xl font-extrabold text-primary">404</p>
+    <h1 class="mt-4 text-2xl font-extrabold text-ink">{dict.notFound.title}</h1>
+    <p class="mt-2 text-sm text-ink-soft">{dict.notFound.body}</p>
+    <a
+      href={getLocalizedPath('/', 'ja')}
+      class="mt-8 inline-flex h-11 items-center rounded-xl bg-primary px-6 text-sm font-bold text-white hover:bg-primary-deep"
+    >
+      {dict.notFound.backHome}
+    </a>
+  </div>
+</BaseLayout>

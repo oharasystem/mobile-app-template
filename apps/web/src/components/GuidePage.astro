@@ -1,0 +1,43 @@
+---
+import type { SupportedLocale } from '@template/shared';
+import { getDictionary } from '../i18n/utils';
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+interface Props {
+  locale: SupportedLocale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<LegalLayout
+  locale={locale}
+  pagePath="/guide"
+  title={dict.guide.title}
+  description={dict.guide.description}
+>
+  <section>
+    <h2 class="text-xl font-bold text-ink">{dict.guide.stepsTitle}</h2>
+    <div class="mt-4 space-y-4">
+      {dict.guide.steps.map((step) => (
+        <div class="rounded-2xl border border-line bg-background p-5">
+          <h3 class="font-bold text-ink">{step.title}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink-soft">{step.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-xl font-bold text-ink">{dict.guide.faqTitle}</h2>
+    <div class="mt-4 space-y-4">
+      {dict.guide.faqs.map((faq) => (
+        <div class="rounded-2xl border border-line bg-background p-5">
+          <h3 class="font-bold text-ink">Q. {faq.q}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink-soft">A. {faq.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</LegalLayout>
