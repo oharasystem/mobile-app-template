@@ -1,25 +1,24 @@
 name: Deploy API (Cloudflare Workers)
 
+# Note: Uncomment `push` after setting CLOUDFLARE_API_TOKEN & CLOUDFLARE_ACCOUNT_ID secrets.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "apps/api/**"
-      - "packages/db/**"
-      - "packages/shared/**"
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - 'apps/api/**'
+  #     - 'packages/db/**'
+  #     - 'packages/shared/**'
   workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -28,7 +27,7 @@ jobs:
       - run: pnpm --filter @template/api typecheck
       - run: pnpm --filter @template/api test
 
-      - uses: cloudflare/wrangler-action@v3
+      - uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

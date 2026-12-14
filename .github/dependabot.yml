@@ -9,6 +9,28 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Expo SDK managed packages (update via `npx expo install` to preserve SDK compatibility)
+      - dependency-name: expo
+      - dependency-name: "expo-*"
+      - dependency-name: jest-expo
+      - dependency-name: react
+      - dependency-name: react-dom
+      - dependency-name: react-native
+      - dependency-name: "react-native-*"
+      - dependency-name: react-test-renderer
+      - dependency-name: "@react-native-async-storage/async-storage"
+      - dependency-name: "@types/react"
+      # Intentionally pinned major versions (Node 22.22 compatibility & Vite 7 for Astro 6)
+      - dependency-name: astro
+        update-types:
+          - version-update:semver-major
+      - dependency-name: vite
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: github-actions
     directory: /
     schedule:
